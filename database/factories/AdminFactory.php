@@ -22,7 +22,7 @@ class AdminFactory extends Factory
             'email'=>$this->faker->unique()->safeEmail,
             'username'=>$this->faker->unique()->userName,
             'phone_number'=>$this->faker->unique()->phoneNumber,
-            'password'=>Hash::make('password'),
+            'password'=>Hash::make(env('SEEDER_PASSWORD') ?: throw new \RuntimeException('Set SEEDER_PASSWORD before creating factory admins.')),
             'super_admin'=>$this->faker->boolean,
 
         ];

@@ -1,66 +1,96 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Multi-Vendor E-Commerce Marketplace
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel marketplace for browsing products across stores, placing orders, and managing store operations. It includes customer and admin authentication, store and product management, and Stripe-powered checkout and connected store accounts.
 
-## About Laravel
+## Core Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Customer / Buyer
+- Browse products, categories, departments, and stores.
+- Manage a cart, check out, and view or update orders.
+- Register, verify email, and manage a profile.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Admin / Store Operations
+- Use the admin dashboard to manage stores, products, categories, departments, orders, users, admins, and roles.
+- Import products through a queued job.
+- Connect stores to Stripe for payment account onboarding.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Key Technical Highlights
 
-## Learning Laravel
+- Separate session guards and providers for `web` users and `admin` accounts.
+- Laravel Sanctum personal access tokens and product API routes.
+- Socialite-based OAuth routes with Google client configuration.
+- Stripe Checkout and Connect account onboarding integrations.
+- Role and ability records, category and product policy classes, and a super-admin gate override.
+- Migrations for stores, products, carts, orders, order items, addresses, roles, and payments. Orders are associated with a store.
+- `OrderCreate` has listeners for product quantity deduction and order notifications.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech Stack
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Versions below are the declared constraints in `composer.json` and `package.json`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Area | Packages | Version constraints |
+| --- | --- | --- |
+| Runtime | PHP | `^8.1` |
+| Laravel | `laravel/framework` | `^10.10` |
+| Laravel packages | `laravel/breeze`, `laravel/fortify`, `laravel/sanctum`, `laravel/socialite`, `laravel/tinker` | `^1.23`, `^1.18`, `^3.3`, `^5.11`, `^2.8` |
+| Integrations | `guzzlehttp/guzzle`, `pusher/pusher-php-server`, `stripe/stripe-php`, `symfony/intl` | `^7.2`, `^7.2`, `^18.0`, `^6.3` |
+| PHP development and testing | `fakerphp/faker`, `laravel/pint`, `laravel/sail`, `mbezhanov/laravel-faker-provider-collection`, `mockery/mockery`, `nunomaduro/collision`, `pestphp/pest`, `pestphp/pest-plugin-laravel`, `spatie/laravel-ignition` | `^1.9.1`, `^1.0`, `^1.18`, `^2.2`, `^1.4.4`, `^7.0`, `^2.0`, `^2.0`, `^2.0` |
+| Frontend build | `vite`, `laravel-vite-plugin`, `tailwindcss`, `autoprefixer`, `postcss` | `^6.3.4`, `^1.2.0`, `^3.1.0`, `^10.4.2`, `^8.4.6` |
+| Frontend runtime | `alpinejs`, `axios`, `laravel-echo`, `pusher-js`, `@tailwindcss/forms` | `^3.4.2`, `^1.1.2`, `^1.15.3`, `^8.3.0`, `^0.5.2` |
 
-## Laravel Sponsors
+## Default Seeded Accounts
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Run the `AdminSeeder` and `UserSeeder` commands in Local Setup to create these demo accounts. Each account uses the password set in your local `SEEDER_PASSWORD` environment variable.
 
-### Premium Partners
+| Role | Name | Email | Password |
+| --- | --- | --- | --- |
+| Admin | Demo Admin | `admin@example.com` | `SEEDER_PASSWORD` |
+| Customer | Demo Customer | `customer@example.com` | `SEEDER_PASSWORD` |
+| User | Demo User | `user@example.com` | `SEEDER_PASSWORD` |
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+## Local Setup & Installation
 
-## Contributing
+1. Clone the repository and install dependencies:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   ```bash
+   git clone https://github.com/ibrahem-kezzo/multi-vendor-store.git
+   cd multi-vendor-store
+   composer install
+   npm ci
+   ```
 
-## Code of Conduct
+2. Create your local environment file and application key:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## Security Vulnerabilities
+   Update `.env` with your database connection and a non-empty `SEEDER_PASSWORD`. Integration keys in `.env.example` are blank; set the relevant Google OAuth, Stripe, currency conversion, mail, or broadcasting values only when configuring those services.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3. Build frontend assets and apply migrations:
 
-## License
+   ```bash
+   npm run build
+   php artisan migrate
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+4. Create the demo admin and user accounts:
+
+   ```bash
+   php artisan db:seed --class=AdminSeeder
+   php artisan db:seed --class=UserSeeder
+   ```
+
+5. Run the test suite:
+
+   ```bash
+   php artisan test
+   ```
+
+## Screenshots
+
+<!--
+![Marketplace home page](docs/screenshots/home.png)
+![Store dashboard](docs/screenshots/dashboard.png)
+-->

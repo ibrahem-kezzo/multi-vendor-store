@@ -15,17 +15,23 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-    User::create([
-        'name'=>'ibrahem',
-        'email'=>'ibrahem@gmail.com',
-        'password'=>Hash::make('12345678'),
-        'phone_number'=>'1546238'
-    ]);
+        $password = env('SEEDER_PASSWORD');
+        if (! is_string($password) || $password === '') {
+            throw new \RuntimeException('Set SEEDER_PASSWORD before running user seeders.');
+        }
+
+        User::create([
+            'name' => 'Demo Customer',
+            'email' => 'customer@example.com',
+            'password' => Hash::make($password),
+            'phone_number' => '0000000000',
+        ]);
+
         DB::table('users')->insert([
-            'name'=>'ali',
-            'email'=>'ali@gmail.com',
-            'password'=>Hash::make('12345678'),
-            'phone_number'=>'567942'
+            'name' => 'Demo User',
+            'email' => 'user@example.com',
+            'password' => Hash::make($password),
+            'phone_number' => '0000000001',
         ]);
     }
 }

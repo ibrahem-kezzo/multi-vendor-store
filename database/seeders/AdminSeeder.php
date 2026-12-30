@@ -16,13 +16,18 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
+        $password = env('SEEDER_PASSWORD');
+        if (! is_string($password) || $password === '') {
+            throw new \RuntimeException('Set SEEDER_PASSWORD before running admin seeders.');
+        }
+
         Admin::create([
-            'name'=>'admin',
-            'username'=>'admin',
-            'super_admin'=>'1',
-            'email'=>'admin@gmail.com',
-            'password'=>Hash::make('password'),
-            'phone_number'=>'1546238'
+            'name' => 'Demo Admin',
+            'username' => 'demo-admin',
+            'super_admin' => '1',
+            'email' => 'admin@example.com',
+            'password' => Hash::make($password),
+            'phone_number' => '0000000002',
         ]);
     }
 }
